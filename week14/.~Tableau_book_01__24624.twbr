@@ -9,6 +9,7 @@
     <MapboxVectorStylesAndLayers />
     <MarkAnimation />
     <ObjectModelEncapsulateLegacy />
+    <ObjectModelSharedDimensions />
     <ObjectModelTableType />
     <SchemaViewerObjectModel />
     <SetMembershipControl />
@@ -29,31 +30,57 @@
             <connection class='textscan' directory='/Users/alissaou/Documents/CodeProjects/data110_alissa/datasets' filename='happiness.csv' password='' server='' />
           </named-connection>
         </named-connections>
-        <relation connection='textscan.0217x430j6ej3a1b4ytza0kspsof' name='happiness.csv' table='[happiness#csv]' type='table'>
-          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
-            <column datatype='string' name='country' ordinal='0' />
-            <column datatype='integer' name='Rank' ordinal='1' />
-            <column datatype='real' name='Happiness Score' ordinal='2' />
-            <column datatype='real' name='Life Ladder' ordinal='3' />
-            <column datatype='real' name='Log GDP per capita' ordinal='4' />
-            <column datatype='real' name='Social support' ordinal='5' />
-            <column datatype='real' name='Healthy life expectancy at birth' ordinal='6' />
-            <column datatype='real' name='Freedom to make life choices' ordinal='7' />
-            <column datatype='real' name='Generosity' ordinal='8' />
-            <column datatype='real' name='Perceptions of corruption' ordinal='9' />
-            <column datatype='real' name='Positive affect' ordinal='10' />
-            <column datatype='real' name='Negative affect' ordinal='11' />
-            <column datatype='real' name='Confidence in national government' ordinal='12' />
-            <column datatype='real' name='Democratic Quality' ordinal='13' />
-            <column datatype='real' name='Delivery Quality' ordinal='14' />
-            <column datatype='real' name='Standard deviation of ladder by country-year' ordinal='15' />
-            <column datatype='real' name='Standard deviation/Mean of ladder by country-year' ordinal='16' />
-            <column datatype='real' name='GINI index (World Bank estimate)' ordinal='17' />
-            <column datatype='real' name='GINI index (World Bank estimate), average 2000-15' ordinal='18' />
-            <column datatype='real' name='gini of household income reported in Gallup, by wp5-year' ordinal='19' />
-          </columns>
+        <relation type='collection'>
+          <relation connection='textscan.0217x430j6ej3a1b4ytza0kspsof' name='US_regions.csv' table='[US_regions#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='state' ordinal='0' />
+              <column datatype='string' name='state_abr' ordinal='1' />
+              <column datatype='string' name='region' ordinal='2' />
+              <column datatype='string' name='division' ordinal='3' />
+            </columns>
+          </relation>
+          <relation connection='textscan.0217x430j6ej3a1b4ytza0kspsof' name='happiness.csv' table='[happiness#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='country' ordinal='0' />
+              <column datatype='integer' name='Rank' ordinal='1' />
+              <column datatype='real' name='Happiness Score' ordinal='2' />
+              <column datatype='real' name='Life Ladder' ordinal='3' />
+              <column datatype='real' name='Log GDP per capita' ordinal='4' />
+              <column datatype='real' name='Social support' ordinal='5' />
+              <column datatype='real' name='Healthy life expectancy at birth' ordinal='6' />
+              <column datatype='real' name='Freedom to make life choices' ordinal='7' />
+              <column datatype='real' name='Generosity' ordinal='8' />
+              <column datatype='real' name='Perceptions of corruption' ordinal='9' />
+              <column datatype='real' name='Positive affect' ordinal='10' />
+              <column datatype='real' name='Negative affect' ordinal='11' />
+              <column datatype='real' name='Confidence in national government' ordinal='12' />
+              <column datatype='real' name='Democratic Quality' ordinal='13' />
+              <column datatype='real' name='Delivery Quality' ordinal='14' />
+              <column datatype='real' name='Standard deviation of ladder by country-year' ordinal='15' />
+              <column datatype='real' name='Standard deviation/Mean of ladder by country-year' ordinal='16' />
+              <column datatype='real' name='GINI index (World Bank estimate)' ordinal='17' />
+              <column datatype='real' name='GINI index (World Bank estimate), average 2000-15' ordinal='18' />
+              <column datatype='real' name='gini of household income reported in Gallup, by wp5-year' ordinal='19' />
+            </columns>
+          </relation>
         </relation>
         <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[US_regions.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
           <metadata-record class='capability'>
             <remote-name />
             <remote-type>0</remote-type>
@@ -71,12 +98,72 @@
             </attributes>
           </metadata-record>
           <metadata-record class='column'>
+            <remote-name>state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state]</local-name>
+            <parent-name>[US_regions.csv]</parent-name>
+            <remote-alias>state</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[US_regions.csv_B101F7DE4B9D4E20B794F491127E992C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>state_abr</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state_abr]</local-name>
+            <parent-name>[US_regions.csv]</parent-name>
+            <remote-alias>state_abr</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[US_regions.csv_B101F7DE4B9D4E20B794F491127E992C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[US_regions.csv]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[US_regions.csv_B101F7DE4B9D4E20B794F491127E992C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>division</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[division]</local-name>
+            <parent-name>[US_regions.csv]</parent-name>
+            <remote-alias>division</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[US_regions.csv_B101F7DE4B9D4E20B794F491127E992C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
             <remote-name>country</remote-name>
             <remote-type>129</remote-type>
             <local-name>[country]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>country</remote-alias>
-            <ordinal>0</ordinal>
+            <ordinal>4</ordinal>
             <local-type>string</local-type>
             <aggregation>Count</aggregation>
             <scale>1</scale>
@@ -91,7 +178,7 @@
             <local-name>[Rank]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Rank</remote-alias>
-            <ordinal>1</ordinal>
+            <ordinal>5</ordinal>
             <local-type>integer</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -103,7 +190,7 @@
             <local-name>[Happiness Score]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Happiness Score</remote-alias>
-            <ordinal>2</ordinal>
+            <ordinal>6</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -115,7 +202,7 @@
             <local-name>[Life Ladder]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Life Ladder</remote-alias>
-            <ordinal>3</ordinal>
+            <ordinal>7</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -127,7 +214,7 @@
             <local-name>[Log GDP per capita]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Log GDP per capita</remote-alias>
-            <ordinal>4</ordinal>
+            <ordinal>8</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -139,7 +226,7 @@
             <local-name>[Social support]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Social support</remote-alias>
-            <ordinal>5</ordinal>
+            <ordinal>9</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -151,7 +238,7 @@
             <local-name>[Healthy life expectancy at birth]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Healthy life expectancy at birth</remote-alias>
-            <ordinal>6</ordinal>
+            <ordinal>10</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -163,7 +250,7 @@
             <local-name>[Freedom to make life choices]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Freedom to make life choices</remote-alias>
-            <ordinal>7</ordinal>
+            <ordinal>11</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -175,7 +262,7 @@
             <local-name>[Generosity]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Generosity</remote-alias>
-            <ordinal>8</ordinal>
+            <ordinal>12</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -187,7 +274,7 @@
             <local-name>[Perceptions of corruption]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Perceptions of corruption</remote-alias>
-            <ordinal>9</ordinal>
+            <ordinal>13</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -199,7 +286,7 @@
             <local-name>[Positive affect]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Positive affect</remote-alias>
-            <ordinal>10</ordinal>
+            <ordinal>14</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -211,7 +298,7 @@
             <local-name>[Negative affect]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Negative affect</remote-alias>
-            <ordinal>11</ordinal>
+            <ordinal>15</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -223,7 +310,7 @@
             <local-name>[Confidence in national government]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Confidence in national government</remote-alias>
-            <ordinal>12</ordinal>
+            <ordinal>16</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -235,7 +322,7 @@
             <local-name>[Democratic Quality]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Democratic Quality</remote-alias>
-            <ordinal>13</ordinal>
+            <ordinal>17</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -247,7 +334,7 @@
             <local-name>[Delivery Quality]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Delivery Quality</remote-alias>
-            <ordinal>14</ordinal>
+            <ordinal>18</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -259,7 +346,7 @@
             <local-name>[Standard deviation of ladder by country-year]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Standard deviation of ladder by country-year</remote-alias>
-            <ordinal>15</ordinal>
+            <ordinal>19</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -271,7 +358,7 @@
             <local-name>[Standard deviation/Mean of ladder by country-year]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>Standard deviation/Mean of ladder by country-year</remote-alias>
-            <ordinal>16</ordinal>
+            <ordinal>20</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -283,7 +370,7 @@
             <local-name>[GINI index (World Bank estimate)]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>GINI index (World Bank estimate)</remote-alias>
-            <ordinal>17</ordinal>
+            <ordinal>21</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -295,7 +382,7 @@
             <local-name>[GINI index (World Bank estimate), average 2000-15]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>GINI index (World Bank estimate), average 2000-15</remote-alias>
-            <ordinal>18</ordinal>
+            <ordinal>22</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -307,7 +394,7 @@
             <local-name>[gini of household income reported in Gallup, by wp5-year]</local-name>
             <parent-name>[happiness.csv]</parent-name>
             <remote-alias>gini of household income reported in Gallup, by wp5-year</remote-alias>
-            <ordinal>19</ordinal>
+            <ordinal>23</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -320,14 +407,31 @@
         <calculation class='bin' decimals='-1' formula='[Happiness Score]' peg='0' size='0.228' />
       </column>
       <column datatype='real' default-format='n#,##0.00;-#,##0.00' name='[Happiness Score]' role='measure' type='quantitative' />
+      <column caption='US_regions.csv' datatype='table' name='[__tableau_internal_object_id__].[US_regions.csv_B101F7DE4B9D4E20B794F491127E992C]' role='measure' type='quantitative' />
       <column caption='happiness.csv' datatype='table' name='[__tableau_internal_object_id__].[happiness.csv_A003B8621CFD44D38426E181F8B28E91]' role='measure' type='quantitative' />
       <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[Name]' type='nominal' />
+      <column caption='Division' datatype='string' name='[division]' role='dimension' type='nominal' />
+      <column caption='Region' datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='State Abr' datatype='string' name='[state_abr]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
       <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
       <semantic-values>
         <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
       </semantic-values>
       <object-graph>
         <objects>
+          <object caption='US_regions.csv' id='US_regions.csv_B101F7DE4B9D4E20B794F491127E992C'>
+            <properties context=''>
+              <relation connection='textscan.0217x430j6ej3a1b4ytza0kspsof' name='US_regions.csv' table='[US_regions#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='state' ordinal='0' />
+                  <column datatype='string' name='state_abr' ordinal='1' />
+                  <column datatype='string' name='region' ordinal='2' />
+                  <column datatype='string' name='division' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
           <object caption='happiness.csv' id='happiness.csv_A003B8621CFD44D38426E181F8B28E91'>
             <properties context=''>
               <relation connection='textscan.0217x430j6ej3a1b4ytza0kspsof' name='happiness.csv' table='[happiness#csv]' type='table'>
@@ -679,10 +783,67 @@
       </zones>
       <devicelayouts>
         <devicelayout auto-generated='true' name='Phone'>
-          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <size maxheight='1450' minheight='1450' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='84000' id='1' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000' />
+            <zone h='100000' id='14' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='13' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone fixed-size='253' h='32666' id='5' is-fixed='true' name='Income and Happiness' w='52800' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='8125' id='9' name='Income and Happiness' pane-specification-id='0' param='[federated.0pgopfy18hact61bgbyyv10p679h].[sum:Happiness Score:qk]' type-v2='color' w='45600' x='53600' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='47812' id='11' is-fixed='true' name='Map' w='45600' x='53600' y='9125'>
+                  <layout-cache minheight='244' minwidth='202' type-h='scalable' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='254' h='32668' id='10' is-fixed='true' name='Social Support vs Happiness' w='52800' x='800' y='33666'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='42062' id='12' is-fixed='true' name='Happiness distribution' w='45600' x='53600' y='56937'>
+                  <layout-cache minheight='198' minwidth='152' type-h='scalable' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='253' h='32666' id='3' is-fixed='true' name='Sheet 1' w='52800' x='800' y='66334'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
               <zone-style>
                 <format attr='border-color' value='#444444' />
                 <format attr='border-style' value='none' />
